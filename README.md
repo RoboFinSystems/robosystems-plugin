@@ -47,7 +47,7 @@ The plugin has no hooks, no commands and nothing that runs on its own: an MCP se
 
 - **Product guides**: [robosystems.ai/docs/guides](https://robosystems.ai/docs/guides). For this plugin: [Skills and the plugin](https://robosystems.ai/docs/guides/skills-and-the-plugin) · [Connect an MCP client](https://robosystems.ai/docs/guides/connect-an-mcp-client) · [OAuth and graph scope](https://robosystems.ai/docs/guides/oauth-and-graph-scope)
 - **Technical docs**: [robosystems.ai/docs/technical](https://robosystems.ai/docs/technical). For this plugin: [AI Operators & MCP](https://robosystems.ai/docs/technical/ai-operators-and-mcp)
-- **Related**: [RoboSystems](https://github.com/RoboFinSystems/robosystems) · [MCP client](https://github.com/RoboFinSystems/robosystems-mcp-client)
+- **Related**: [RoboSystems](https://github.com/RoboFinSystems/robosystems) · [MCP bridge](https://github.com/RoboFinSystems/robosystems-mcp-bridge)
 
 ## Support
 
