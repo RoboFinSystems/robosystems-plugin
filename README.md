@@ -1,6 +1,6 @@
 # RoboSystems Plugin
 
-**The agent plugin for [RoboSystems](https://github.com/RoboFinSystems/robosystems), the open-source knowledge graph for finance.** It connects your agent to the RoboSystems MCP server and ships four skills that teach it to use the server well. It installs in any agent that reads the Claude or Cursor plugin format; [Install](#install) covers each.
+**The agent plugin for [RoboSystems](https://github.com/RoboFinSystems/robosystems), the open-source knowledge graph for finance.** It connects your agent to the RoboSystems MCP server and ships five skills that teach it to use the server well. It installs in any agent that reads the Claude or Cursor plugin format; [Install](#install) covers each.
 
 One authorization is one graph, chosen at consent:
 
@@ -16,6 +16,7 @@ One authorization is one graph, chosen at consent:
 - **`sec-filing-analysis`**: statements by ticker or CIK, cross-period and cross-company comparisons, concept → XBRL element, one disclosure section read whole, and search over 10-K/10-Q narrative and one filing's own text, 8-K earnings releases included
 - **`roboledger-close`**: month-end close (orient, clear blockers, draft schedule-driven entries, review, close, verify) for the group parent or one subsidiary, then the group close, and how to set up schedules for a first close
 - **`roboinvestor-receive-report`**: a portfolio company's report from a PDF or a spreadsheet onto a RoboInvestor graph: create the issuer, read the statements value by value with the cell or page each came from, name the lines with library concepts, dry-run until every total foots, write it and read it back
+- **`roboledger-board-pack`**: a board presentation from your ledger: pull the closed period, verify every figure against its guard rails, lay the deck out with each figure's source, render it in whatever form your client makes, then revise the operating plan from what the board decides
 
 ## Install
 
@@ -38,7 +39,7 @@ The first tool call opens the browser on the OAuth consent screen, where you sig
 
 ## Security
 
-The plugin has no hooks, no commands and nothing that runs on its own: an MCP server URL and four Markdown skills. The only network endpoint it reaches is `api.robosystems.ai`, over OAuth; it reads no environment variables and no secrets. Every tool carries the MCP `readOnlyHint` / `destructiveHint` annotations, so the client can confirm before a write.
+The plugin has no hooks, no commands and nothing that runs on its own: an MCP server URL and five Markdown skills. The only network endpoint it reaches is `api.robosystems.ai`, over OAuth; it reads no environment variables and no secrets. Every tool carries the MCP `readOnlyHint` / `destructiveHint` annotations, so the client can confirm before a write.
 
 ## Documentation
 

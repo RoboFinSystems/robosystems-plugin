@@ -25,6 +25,11 @@ are connected to — the exact tool sequence, parameter shapes, and gotchas for
 document: it captures tenant-specific accounts and quirks the generic playbook
 cannot, and it takes precedence where they differ.
 
+**On the every-graph connection** (`/v1/mcp/graphs`, one connection across
+several graphs) the tools named here are not called by name: find one with
+`get-tools`, run it with `call-read-tool` or `call-write-tool`, and name the
+graph on every call. The `robosystems` skill says more.
+
 ## Which company
 
 A graph is one **reporting group**: the group parent and the subsidiaries under

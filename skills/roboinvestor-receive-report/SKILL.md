@@ -28,6 +28,11 @@ order of work and the judgement around it.
 The connection must be scoped to a RoboInvestor graph. On any other graph
 `ingest-report` is not in the tool list, and there is nothing to do here.
 
+**On the every-graph connection** (`/v1/mcp/graphs`, one connection across
+several graphs) the tools named here are not called by name: find one with
+`get-tools`, run it with `call-read-tool` or `call-write-tool`, and name the
+graph on every call. The `robosystems` skill says more.
+
 ## 1. The company
 
 A report hangs on an entity. A company that shares from its own RoboLedger
@@ -161,12 +166,13 @@ Then tell the user, plainly:
 A single period fits in one tool call. Five years of quarters is thousands of
 values and too large to write out by hand. Then:
 
-- write a script that reads the cells and builds the request, so no number is
-  retyped, and keep the row-to-concept mapping in it as the one thing a person
-  reviews
-- send it with the RoboSystems SDK (`ingest_report` on the investor client in
-  `robosystems-client`, `ingestReport` in `@robosystems/client`), dry run
-  first, exactly as above
+- write a script that reads the cells and writes one request per period end to
+  a JSON file, so no number is retyped, and keep the row-to-concept mapping in it
+  as the one thing a person reviews. The script only reads the workbook and
+  writes files: it never connects to RoboSystems and needs no key
+- send each request with `ingest-report` on this connection, dry run first,
+  exactly as above. One period end per call keeps a request to a size a tool
+  call carries
 
 A script is also how the same company's next package loads in minutes: the
 mapping is already written.

@@ -18,6 +18,11 @@ filings. There is no general ledger here and nothing to write; every tool is an
 analytical read. Rate limits apply per plan, so prefer one well-chosen call over
 many exploratory ones.
 
+**On the every-graph connection** (`/v1/mcp/graphs`, one connection across
+several graphs) the tools named here are not called by name: find one with
+`get-tools`, run it with `call-read-tool` or `call-write-tool`, and name the
+graph on every call. The `robosystems` skill says more.
+
 ## The ladder — cheapest tool that answers
 
 1. **`financial-statement-analysis`** — a whole statement for one company.

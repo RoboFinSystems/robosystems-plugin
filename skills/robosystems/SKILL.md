@@ -32,6 +32,15 @@ One authorization is **one graph**. The consent screen picks it, and the server'
 | A subgraph (`kg…_name`) | A workspace hanging off a parent graph; writable Cypher lives here. | parent's set, no memory |
 
 To work on a different graph, reconnect and pick it — there is no switch tool.
+
+**One connection across several graphs.** With an API key, a client can connect
+`/v1/mcp/graphs` instead. Its own tools are four: `list-graphs`, `get-tools`,
+`call-read-tool` and `call-write-tool`. Every tool this plugin's skills name is
+reached through them: `get-tools` with `graph` alone returns that graph's
+instructions and tool index, with `names` the full definitions, and the call
+tools run one by name with its arguments. There is no current graph: name
+`graph` on every call. Calling a graph tool directly on that connection is
+refused; go through `call-read-tool` or `call-write-tool`.
 Shared repositories never accept writes; on a customer's graph, writes are limited
 by the role the user already holds.
 
@@ -43,7 +52,9 @@ calendar and close are its own — name its `entity_id` on every call about it.
 `create-entity` adds one. Counterparties, documents and memory are the group's.
 
 Connection is OAuth 2.1 at `https://api.robosystems.ai/v1/mcp`; the client runs
-the consent flow the first time a tool is called. An account with no graph yet is
+the consent flow the first time a tool is called. A client that sends an API key
+in a header connects a graph's own URL, or the every-graph route above. Either
+way the connection carries the credential: no skill asks for one. An account with no graph yet is
 told to create one at robosystems.ai first.
 
 ## Which tool family, given an intent
