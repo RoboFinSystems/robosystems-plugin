@@ -148,7 +148,7 @@ the balance sheet, for each period. Report a difference.
 2. `list-reports` with the `entity_id` shows it; `disclosures` lists its
    sections; `information-block` reads one. Statement sections are named
    `Balance Sheet`, `Income Statement` and `Cash Flow Statement` whatever the
-   document called them. Pass `periods` as the keys from the response's
+   document called them. Give `periods` the keys from the response's
    `columns` to see the columns you want.
 3. Compare several values against the document, from different statements and
    periods, before you say it is done.
@@ -186,7 +186,7 @@ mapping is already written.
 - The stored record is a holon, a single file. `get-report-bundle` gives a
   download link, and the free viewer at xbrlkit.com opens it with no account.
 - A company that can send a holon or a Tavi file needs none of the reading
-  above: pass the file's text as `holon` or `tavi` instead of `report`. The
+  above: send the file's text as `holon` or `tavi` instead of `report`. The
   same checks run. Values a file breaks out by a dimension (a segment, a
   product line) stay in the stored file and are counted in
   `dimensional_facts_not_loaded`; the graph holds the totals.

@@ -33,7 +33,7 @@ graph on every call. The `robosystems` skill says more.
    facts). Returns deduplicated consolidated facts ordered by period, plus the
    `resolved_report`. Start here for "show me X's statement".
 2. **`build-fact-grid`** — *specific* elements across any mix of periods and
-   entities. Pass each company's own qnames as `elements`: filers tag the same
+   entities. Give each company's own qnames as `elements`: filers tag the same
    concept differently (`us-gaap:Revenues` vs
    `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax`), so run
    `resolve-element` with each `ticker` and check the labels first.
@@ -61,7 +61,7 @@ graph on every call. The `robosystems` skill says more.
    `xbrl_elements` you can hand to `resolve-element` — the bridge from narrative
    back to numbers. It finds *which* filings discuss something.
 6. **`search-text`** → **`read-text`** — *where* one filing says something, in
-   its whole text as filed: cover page, footnotes, exhibits. Pass `ticker`
+   its whole text as filed: cover page, footnotes, exhibits. Give `ticker`
    (`form: '8-K'` for the latest earnings release with its exhibits, or
    `accession` for one filing); `read-text` pages on from a hit's `offset`.
    `describe-filing` maps the filing's Items with their offsets, to read a

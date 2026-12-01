@@ -44,7 +44,7 @@ graph on every call. The `robosystems` skill says more.
    takes precedence over the default arc below.
 4. **Which company.** A graph is one reporting group (`get-graph-info` lists
    the group parent and its subsidiaries). A pack is for one entity or for the
-   group. One entity: pass its `entity_id` on every read — calendar, close
+   group. One entity: give its `entity_id` on every read — calendar, close
    status, drafts, statements — and name it on the cover. The group: the
    statements are the parent's with `scope: consolidated` (the members plus
    the consolidation entity's eliminations and noncontrolling interest; a group
@@ -59,7 +59,7 @@ graph on every call. The `robosystems` skill says more.
 
 ## The pull
 
-One pass, then build. Every row is a real capability, which is why the pack
+Pull once, then build. Every row is a real capability, which is why the pack
 exercises the whole platform rather than one statement endpoint.
 
 | Slide | Tool | Notes |

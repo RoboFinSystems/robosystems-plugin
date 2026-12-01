@@ -38,7 +38,7 @@ it, each with its own books, chart of accounts, calendar and close. The server's
 their ids. Every close tool (`get-fiscal-calendar`, `get-period-close-status`,
 `list-period-drafts`, `promote-obligations`, `close-period`, `reopen-period`)
 and every ledger write take `entity_id`; omitted, they act on the group parent.
-To close a subsidiary, pass its `entity_id` on **every** call of the sequence —
+To close a subsidiary, give its `entity_id` on **every** call of the sequence —
 its siblings stay open, and a close with no `entity_id` closes the parent. When
 the user names a company, resolve it to its id once and carry the id through;
 a graph with one entity needs none of this. `create-entity` adds a subsidiary
@@ -60,7 +60,7 @@ chart of accounts from a template and a calendar on the group's cadence.
 
 | Blocker | Meaning | Action |
 |---|---|---|
-| `sync_stale` | Source sync is older than the period end | `sync-connection` (incremental; pass `since_date` if edits are older than ~60 days), then poll `get-graph-sync-status` / `get-fiscal-calendar` until it clears. Prefer this over `allow_stale_sync=true`. |
+| `sync_stale` | Source sync is older than the period end | `sync-connection` (incremental; set `since_date` if edits are older than ~60 days), then poll `get-graph-sync-status` / `get-fiscal-calendar` until it clears. Prefer this over `allow_stale_sync=true`. |
 | `reconciling_items` | Transactions edited upstream after they synced — normal, not an alarm | `list-event-blocks` with `is_reconciling_item=true`; for each, `preview-reconciling-item`, agree a disposition with the user, then `resolve-reconciling-item`: **RESTATE** (regenerate in place; prior months change; default inside the fiscal year), **CATCH_UP** (post the difference in an open period; prior statements stand), or **ACKNOWLEDGE** (already handled by an entry you authored). Never close over unreviewed items. |
 | `unposted_source_events` | Source events dated in the month never committed: inbox lines still captured or classified, or a QuickBooks transaction whose posting failed | Commit or void each; once the month closes they can never post into it. |
 | `unreconciled_accounts` | A reconciliation the close waits on is not reconciled for the month | `list-reconciliations` for each one's standing; `refresh-reconciliations` to compare again; a statement account needs `record-statement-balance` with the period's statement; one awaiting review needs `sign-off-reconciliation` — the user's decision, so ask. |
