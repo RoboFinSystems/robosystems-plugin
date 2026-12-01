@@ -16,7 +16,7 @@ One authorization is one graph, chosen at consent:
 - **`sec-filing-analysis`**: statements by ticker or CIK, cross-period and cross-company comparisons, concept → XBRL element, one disclosure section read whole, and search over 10-K/10-Q narrative and one filing's own text, 8-K earnings releases included
 - **`roboledger-close`**: month-end close (orient, clear blockers, draft schedule-driven entries, review, close, verify) for the group parent or one subsidiary, then the group close, and how to set up schedules for a first close
 - **`roboinvestor-receive-report`**: a portfolio company's report from a PDF or a spreadsheet onto a RoboInvestor graph: create the issuer, read the statements value by value with the cell or page each came from, name the lines with library concepts, dry-run until every total foots, write it and read it back
-- **`roboledger-board-pack`**: a board presentation from your ledger: pull the closed period, verify it against its guard rails, render a deck to HTML and PDF, then revise the operating plan from what the board decides
+- **`roboledger-board-pack`**: a board presentation from your ledger: pull the closed period, verify every figure against its guard rails, lay the deck out with each figure's source, render it in whatever form your client makes, then revise the operating plan from what the board decides
 
 ## Install
 
@@ -39,9 +39,7 @@ The first tool call opens the browser on the OAuth consent screen, where you sig
 
 ## Security
 
-The plugin has no hooks, no commands and nothing that runs on its own: an MCP server URL, five Markdown skills and one HTML deck template. The only network endpoint it reaches is `api.robosystems.ai`, over OAuth; it reads no environment variables and no secrets. Every tool carries the MCP `readOnlyHint` / `destructiveHint` annotations, so the client can confirm before a write.
-
-`roboledger-board-pack` does two things the other skills do not, both visible to you before they happen: it writes the deck into your working directory, and it asks your agent to run a local headless Chrome to print that file to PDF. It builds the deck from reads alone; filing the pack back to your ledger, remembering the board's decisions and revising the operating plan are each offered separately and need your explicit yes.
+The plugin has no hooks, no commands and nothing that runs on its own: an MCP server URL and five Markdown skills. The only network endpoint it reaches is `api.robosystems.ai`, over OAuth; it reads no environment variables and no secrets. Every tool carries the MCP `readOnlyHint` / `destructiveHint` annotations, so the client can confirm before a write.
 
 ## Documentation
 

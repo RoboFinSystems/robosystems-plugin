@@ -18,6 +18,11 @@ filings. There is no general ledger here and nothing to write; every tool is an
 analytical read. Rate limits apply per plan, so prefer one well-chosen call over
 many exploratory ones.
 
+**On the every-graph connection** (`/v1/mcp/graphs`, one connection across
+several graphs) the tools named here are not called by name: find one with
+`get-tools`, run it with `call-read-tool` or `call-write-tool`, and name the
+graph on every call. The `robosystems` skill says more.
+
 ## The ladder — cheapest tool that answers
 
 1. **`financial-statement-analysis`** — a whole statement for one company.
@@ -28,7 +33,7 @@ many exploratory ones.
    facts). Returns deduplicated consolidated facts ordered by period, plus the
    `resolved_report`. Start here for "show me X's statement".
 2. **`build-fact-grid`** — *specific* elements across any mix of periods and
-   entities. Pass each company's own qnames as `elements`: filers tag the same
+   entities. Give each company's own qnames as `elements`: filers tag the same
    concept differently (`us-gaap:Revenues` vs
    `us-gaap:RevenueFromContractWithCustomerExcludingAssessedTax`), so run
    `resolve-element` with each `ticker` and check the labels first.
@@ -56,7 +61,7 @@ many exploratory ones.
    `xbrl_elements` you can hand to `resolve-element` — the bridge from narrative
    back to numbers. It finds *which* filings discuss something.
 6. **`search-text`** → **`read-text`** — *where* one filing says something, in
-   its whole text as filed: cover page, footnotes, exhibits. Pass `ticker`
+   its whole text as filed: cover page, footnotes, exhibits. Give `ticker`
    (`form: '8-K'` for the latest earnings release with its exhibits, or
    `accession` for one filing); `read-text` pages on from a hit's `offset`.
    `describe-filing` maps the filing's Items with their offsets, to read a

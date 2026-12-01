@@ -28,6 +28,11 @@ order of work and the judgement around it.
 The connection must be scoped to a RoboInvestor graph. On any other graph
 `ingest-report` is not in the tool list, and there is nothing to do here.
 
+**On the every-graph connection** (`/v1/mcp/graphs`, one connection across
+several graphs) the tools named here are not called by name: find one with
+`get-tools`, run it with `call-read-tool` or `call-write-tool`, and name the
+graph on every call. The `robosystems` skill says more.
+
 ## 1. The company
 
 A report hangs on an entity. A company that shares from its own RoboLedger
@@ -143,7 +148,7 @@ the balance sheet, for each period. Report a difference.
 2. `list-reports` with the `entity_id` shows it; `disclosures` lists its
    sections; `information-block` reads one. Statement sections are named
    `Balance Sheet`, `Income Statement` and `Cash Flow Statement` whatever the
-   document called them. Pass `periods` as the keys from the response's
+   document called them. Give `periods` the keys from the response's
    `columns` to see the columns you want.
 3. Compare several values against the document, from different statements and
    periods, before you say it is done.
@@ -161,12 +166,13 @@ Then tell the user, plainly:
 A single period fits in one tool call. Five years of quarters is thousands of
 values and too large to write out by hand. Then:
 
-- write a script that reads the cells and builds the request, so no number is
-  retyped, and keep the row-to-concept mapping in it as the one thing a person
-  reviews
-- send it with the RoboSystems SDK (`ingest_report` on the investor client in
-  `robosystems-client`, `ingestReport` in `@robosystems/client`), dry run
-  first, exactly as above
+- write a script that reads the cells and writes one request per period end to
+  a JSON file, so no number is retyped, and keep the row-to-concept mapping in it
+  as the one thing a person reviews. The script only reads the workbook and
+  writes files: it never connects to RoboSystems and needs no key
+- send each request with `ingest-report` on this connection, dry run first,
+  exactly as above. One period end per call keeps a request to a size a tool
+  call carries
 
 A script is also how the same company's next package loads in minutes: the
 mapping is already written.
@@ -180,7 +186,7 @@ mapping is already written.
 - The stored record is a holon, a single file. `get-report-bundle` gives a
   download link, and the free viewer at xbrlkit.com opens it with no account.
 - A company that can send a holon or a Tavi file needs none of the reading
-  above: pass the file's text as `holon` or `tavi` instead of `report`. The
+  above: send the file's text as `holon` or `tavi` instead of `report`. The
   same checks run. Values a file breaks out by a dimension (a segment, a
   product line) stay in the stored file and are counted in
   `dimensional_facts_not_loaded`; the graph holds the totals.
