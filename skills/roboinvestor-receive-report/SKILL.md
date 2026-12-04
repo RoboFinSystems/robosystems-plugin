@@ -4,7 +4,8 @@ description: >-
   Load a report a portfolio company sent as a PDF or a spreadsheet onto a
   RoboInvestor graph over the RoboSystems MCP server: create the company as an
   issuer, read the statements out of the file value by value, name each line with
-  a library concept, dry-run until every total foots, write it, and read it back.
+  a library concept, keep the values a page breaks out by segment, fund or
+  column, dry-run until every total foots, write it, and read it back.
   Use for "load this board package", "ingest Acme's Q2 financials", "add this
   portfolio company's report", "read this PDF into the fund", "here is their
   monthly reporting package", or any request to put a company's financial
@@ -66,6 +67,9 @@ Decide these, and tell the user what you decided:
   variance and percentage-change columns: they are arithmetic on values you
   are already loading. Budget and forecast columns have no place yet; leave
   them out and say so.
+- **Columns that are parts of the whole.** A column for a segment, a fund, a
+  region or a subsidiary is not a second period and not a variance: it is the
+  same line for a part of the company. Load it as a breakdown (step 5).
 - **Every printed line**, totals and subtotals included, and zeros. A total is
   only checked against lines that were sent.
 
@@ -119,7 +123,44 @@ Each line needs a concept. Use the library's wherever one fits.
 - **A table of metrics** (ARR, headcount, backlog) is not a primary statement.
   Give it a heading concept (`abstract: true`) and its lines; no `block_type`.
 
-## 5. Dry run until it is right
+## 5. Values in a column or a breakdown
+
+A page often states one line several ways: revenue in total and by segment, a
+balance sheet with a column for each fund, a schedule with a row for each
+named investment. The total is a value with no `dims`. Each part is the same
+concept with the column it belongs to:
+
+- **`dims`** when the part is one of a fixed set: axis qname to member qname,
+  `"co:SegmentAxis": "co:EuropeMember"`. Declare the axis and each member in
+  `concepts` with `abstract: true`.
+- **`typed_dims`** when the reporter names the part itself and the list is
+  open: axis qname to the name as printed,
+  `"co:InvestmentAxis": "Harbor Street Holdings"`. Declare the axis only.
+- **One axis for one kind of part.** Every segment column uses the same axis
+  in every table and every period, so the segment reads across the report.
+- **A report where every value sits in a column** has no totals without
+  `dims` at all. A government's statements are the usual case: each value
+  belongs to governmental activities, business-type activities or the total
+  column, and the total column is a member like the others. It loads the same
+  way.
+- **A total the lines do not nest** goes in the section's `sums`: one row per
+  term (`total`, `term`, `weight`), with a `group` for a second way of
+  reaching the same total.
+
+Two checks cover breakdowns and are off unless you ask:
+
+- `check_breakdowns: true` foots every total against its terms inside each
+  column. Turn it on whenever the columns are statements in their own right (a
+  balance sheet per fund). Leave it off when a column shows only a few lines of
+  a statement: its total's other terms are not there to add up.
+- `sum_member_axes` lists the typed axes whose named values add up to the
+  value with no name: the investments in a schedule against its total row.
+
+Nothing checks a total column against the fixed columns beside it when the
+report is sent as rows. Add each line across yourself, and report any that
+does not agree.
+
+## 6. Dry run until it is right
 
 Send `dry_run: true` first, every time. Nothing is written.
 
@@ -133,6 +174,8 @@ its lines sum to, and every line that was counted. Read the terms:
 | "No section places these concepts" | A library concept this statement does not arrange; give it a line with its parent |
 | `unanchored` | A concept of the company's own with no parent and weight on a primary statement |
 | The terms are all right and the total still differs | A misread value, or the document itself does not foot |
+| A total is off inside one column only | A value in the wrong column, or a part sent without its `dims` and read as a second total |
+| Totals miss by one or two in the last digit, in many places | The page rounds each cell on its own; leave `check_breakdowns` off and say so |
 
 **Never drop a line or change a number to make a total agree.** If the
 document does not foot, stop and tell the user which total, in which period,
@@ -142,7 +185,7 @@ Nothing checks the cash flow statement against the balance sheet. Do it
 yourself: opening cash plus the change in cash should equal closing cash on
 the balance sheet, for each period. Report a difference.
 
-## 6. Write it, then read it back
+## 7. Write it, then read it back
 
 1. The same request without `dry_run`. Keep the `report_id`.
 2. `list-reports` with the `entity_id` shows it; `disclosures` lists its
@@ -155,7 +198,8 @@ the balance sheet, for each period. Report a difference.
 
 Then tell the user, plainly:
 
-- how many values loaded, over which periods, and how many totals were checked
+- how many values loaded, over which periods, and how many totals were checked;
+  `breakdown_fact_count` is how many of them belong to a column
 - whether the statements conform to the library, and each departure in words
 - every judgement call: units, which columns were left out, any concept you
   declared and why
@@ -187,6 +231,11 @@ mapping is already written.
   download link, and the free viewer at xbrlkit.com opens it with no account.
 - A company that can send a holon or a Tavi file needs none of the reading
   above: send the file's text as `holon` or `tavi` instead of `report`. The
-  same checks run. Values a file breaks out by a dimension (a segment, a
-  product line) stay in the stored file and are counted in
-  `dimensional_facts_not_loaded`; the graph holds the totals.
+  same checks run, and the values it breaks out by a dimension load with the
+  totals. `dimensional_facts_not_loaded` counts the few that stay in the
+  stored file only: a value reported nil, or one stated twice.
+- **In a graph query, a total has `has_dimensions` false.** Filter on it for
+  consolidated values. A breakdown value leads to the axis and member it names
+  through `FACT_HAS_DIMENSION`, and one member is the same node for every
+  report that names it, so a segment or a fund reads across companies and
+  periods once the graph is materialized.
