@@ -66,7 +66,10 @@ told to create one at robosystems.ai first.
   plus the consolidation entity's eliminations and noncontrolling interest);
   `scope: combined` is the members summed with nothing eliminated.
 - **Compare specific metrics across periods or companies** → `build-fact-grid`.
-- **Find the XBRL element for a concept** ("revenue", "total debt") → `resolve-element`.
+  SEC: plain names (`revenue`, `total_debt`) in `canonical_concepts`, no qname
+  needed; a ledger graph: qnames in `elements`.
+- **Find the XBRL element a company uses for a line** → read it in that company's
+  `financial-statement-analysis` or `information-block` rows.
 - **One section of a report read whole** (a note, a details table, its
   breakdowns and footing) → `disclosures` for the map, then `information-block`
   for the one block. SEC: by ticker; a ledger graph: by report.
