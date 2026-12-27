@@ -41,6 +41,8 @@ The first tool call opens the browser on the OAuth consent screen, where you sig
 
 The plugin has no hooks, no commands and nothing that runs on its own: an MCP server URL and five Markdown skills. The only network endpoint it reaches is `api.robosystems.ai`, over OAuth; it reads no environment variables and no secrets. Every tool carries the MCP `readOnlyHint` / `destructiveHint` annotations, so the client can confirm before a write.
 
+The service behind that endpoint, the hosted RoboSystems platform, has a SOC 2 Type II report on the Security criteria, issued by Sensiba LLP for the period August 15 to November 14, 2026. It is available under NDA through the [Trust Center](https://trust.robosystems.ai).
+
 ## Documentation
 
 - **Product guides**: [robosystems.ai/docs/guides](https://robosystems.ai/docs/guides). For this plugin: [Skills and the plugin](https://robosystems.ai/docs/guides/skills-and-the-plugin) · [Connect an MCP client](https://robosystems.ai/docs/guides/connect-an-mcp-client) · [OAuth and graph scope](https://robosystems.ai/docs/guides/oauth-and-graph-scope)
